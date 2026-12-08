@@ -193,7 +193,7 @@
    1. Create a free form at https://formspree.io
    2. Paste its endpoint below (looks like https://formspree.io/f/abcdwxyz)
    Until you do, nothing is sent, and the page says so honestly. */
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkjbglnn";
 const MAX_DODGES = 7; // after this many, the NO button holds still and can be tapped
 const NO_MESSAGES = [
   "Are you sure? 🥺",
@@ -295,7 +295,7 @@ function openNo(){ show("noScreen","noTitle"); }
 $("backLink").addEventListener("click", () => show("ask"));
 
 /* ---------- Formspree ---------- */
-const configured = () => !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
+const configured = () => !FORMSPREE_ENDPOINT.includes("https://formspree.io/f/mkjbglnn");
 
 async function submitAnswer(payload, statusEl, btn){
   statusEl.hidden = false;
