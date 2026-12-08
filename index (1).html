@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Would You Date Me? ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ========= EASY-EDIT COLORS ========= */
+  :root{
+    --blush:#ffe3ec; --rose:#ff6b9d; --rose-deep:#e2457f; --petal:#ffc2d6;
+    --cream:#fffafc; --lilac:#e9ddff; --peach:#ffe4d6; --ink:#5b2a3f;
+    --radius:28px;
+    --display:"Bagel Fat One","Trebuchet MS",system-ui,sans-serif;
+    --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{
+    font-family:var(--body);color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%,var(--lilac) 0,transparent 45%),
+      radial-gradient(circle at 90% 20%,var(--peach) 0,transparent 40%),
+      radial-gradient(circle at 50% 100%,var(--petal) 0,transparent 55%),
+      var(--blush);
+    background-attachment:fixed;
+    min-height:100dvh;display:grid;place-items:center;
+    padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  /* floating background hearts */
+  #bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bg-heart{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(-8deg);opacity:0}
+    10%{opacity:.55}
+    50%{transform:translateY(-55vh) translateX(18px) rotate(8deg)}
+    100%{transform:translateY(-115vh) translateX(-14px) rotate(-6deg);opacity:0}
+  }
+  /* card */
+  main{position:relative;z-index:2;width:min(100%,460px)}
+  .card{
+    background:var(--cream);border-radius:var(--radius);
+    padding:38px 26px 28px;text-align:center;position:relative;
+    box-shadow:0 0 0 6px #fff,0 0 0 8px var(--petal),0 26px 50px -18px rgba(226,69,127,.45);
+    animation:pop .8s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+  .seal{
+    position:absolute;left:50%;top:-34px;translate:-50% 0;
+    width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ff9bbd,var(--rose-deep));
+    font-size:32px;box-shadow:0 8px 18px rgba(226,69,127,.4),inset 0 -4px 0 rgba(0,0,0,.08);
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{scale:1}15%{scale:1.14}30%{scale:1}45%{scale:1.1}}
+  .eyebrow{font-weight:800;font-size:1.05rem;color:var(--rose-deep);margin-top:24px}
+  h1{
+    font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,2.7rem);
+    line-height:1.12;margin:10px 0 24px;color:var(--rose-deep);
+    text-shadow:0 3px 0 #fff;
+  }
+  .screen[hidden]{display:none}
+  .screen{animation:swap .5s ease both}
+  @keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* buttons */
+  .row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:72px}
+  button,.btn{
+    font:800 1.2rem var(--body);border:0;border-radius:999px;cursor:pointer;
+    padding:16px 30px;min-height:56px;transition:transform .2s,box-shadow .2s,left .35s,top .35s;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .yes{
+    background:linear-gradient(180deg,#ff8db3,var(--rose));color:#fff;
+    box-shadow:0 6px 0 var(--rose-deep),0 14px 22px rgba(226,69,127,.35);
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  .yes:hover{transform:translateY(-3px) scale(1.06)}
+  .yes:active{transform:translateY(4px);box-shadow:0 2px 0 var(--rose-deep)}
+  @keyframes wiggle{0%,86%,100%{rotate:0deg}90%{rotate:-4deg}94%{rotate:4deg}98%{rotate:-2deg}}
+  .no{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--petal),0 10px 18px rgba(91,42,63,.12)}
+  .no.fly{position:fixed;z-index:50}
+  .no:active{transform:translateY(3px)}
+  .msg{min-height:1.6em;margin-top:18px;font-weight:800;color:var(--rose-deep);transition:opacity .2s}
+  .msg.bump{animation:bump .4s}
+  @keyframes bump{40%{transform:scale(1.15) rotate(-2deg)}}
+  .kind{margin-top:12px;font-size:.92rem}
+  .linkish{background:none;box-shadow:none;padding:10px 12px;min-height:44px;font:700 .95rem var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;opacity:.85}
+  :focus-visible{outline:4px solid #7a3cff;outline-offset:3px}
+  /* form */
+  .lead{font-size:1.05rem;line-height:1.5;margin:-8px 0 18px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin-bottom:14px}
+  .chips legend{font-weight:800;margin-bottom:10px;width:100%}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .chip span{
+    display:block;padding:14px 8px;border-radius:20px;background:#fff;font-weight:800;
+    border:3px solid var(--petal);transition:.2s;
+  }
+  .chip input:checked+span{background:var(--rose);color:#fff;border-color:var(--rose-deep);transform:scale(1.05) rotate(-1.5deg)}
+  .chip input:focus-visible+span{outline:4px solid #7a3cff;outline-offset:2px}
+  .chip.wide{grid-column:1/-1}
+  label.f{display:block;text-align:left;font-weight:800;margin:12px 0 6px;font-size:.95rem}
+  input[type=datetime-local],textarea{
+    width:100%;font:600 1rem var(--body);color:var(--ink);padding:13px 16px;
+    border:3px solid var(--petal);border-radius:18px;background:#fff;
+  }
+  textarea{resize:vertical;min-height:84px}
+  .send{width:100%;margin-top:18px}
+  .status{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:700;font-size:.95rem;line-height:1.4}
+  .status[hidden]{display:none}
+  .status.ok{background:#e4f8e9;color:#1f6b36}
+  .status.err{background:#fff0e0;color:#8a4600}
+  .big{font-size:3.4rem;display:block;margin-bottom:6px}
+  /* celebration hearts */
+  .burst{position:fixed;pointer-events:none;z-index:100;font-size:28px;animation:fly 2.6s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes fly{
+    0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}
+    100%{transform:translate(var(--x),var(--y)) scale(1.4) rotate(var(--r));opacity:0}
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .bg-heart{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<main>
+  <div class="card">
+    <div class="seal" aria-hidden="true">💌</div>
+
+    <!-- SCREEN 1: the question -->
+    <section id="ask" class="screen">
+      <p class="eyebrow">Hey, I have a question for you...</p>
+      <h1>Would you go on a date with me? 🥹❤️</h1>
+      <div class="row" id="buttons">
+        <button class="yes" id="yes" type="button">YES 💗</button>
+        <button class="no" id="no" type="button">NO 😭</button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <p class="kind">
+        <button class="linkish" id="declineLink" type="button">Honestly, I'd like to say no, kindly</button>
+      </p>
+    </section>
+
+    <!-- SCREEN 2: YES -->
+    <section id="yesScreen" class="screen" hidden>
+      <span class="big" aria-hidden="true">🥰</span>
+      <h1 id="yesTitle" tabindex="-1">WAIT... YOU SAID YES?! 😭❤️</h1>
+      <p class="lead">Okay, deep breath. What kind of date sounds best to you?</p>
+      <form id="yesForm" novalidate>
+        <fieldset class="chips">
+          <legend>Pick your favorite</legend>
+          <label class="chip"><input type="radio" name="date_choice" value="Coffee date" required><span>☕ Coffee</span></label>
+          <label class="chip"><input type="radio" name="date_choice" value="Dinner date"><span>🍝 Dinner</span></label>
+          <label class="chip"><input type="radio" name="date_choice" value="Movie date"><span>🎬 Movie</span></label>
+          <label class="chip"><input type="radio" name="date_choice" value="Picnic date"><span>🧺 Picnic</span></label>
+          <label class="chip wide"><input type="radio" name="date_choice" value="Surprise me"><span>✨ Surprise me</span></label>
+        </fieldset>
+        <label class="f" for="when">When works for you? (optional)</label>
+        <input type="datetime-local" id="when" name="preferred_time">
+        <label class="f" for="note">Anything you'd like me to know? (optional)</label>
+        <textarea id="note" name="note" placeholder="Favorite snack, allergies, a song to play..."></textarea>
+        <button class="yes send" type="submit" id="yesSend">Send my answer 💌</button>
+        <p class="status" id="yesStatus" role="status" hidden></p>
+      </form>
+    </section>
+
+    <!-- SCREEN 3: NO -->
+    <section id="noScreen" class="screen" hidden>
+      <span class="big" aria-hidden="true">🌸</span>
+      <h1 id="noTitle" tabindex="-1">Thank you for being honest</h1>
+      <p class="lead">That took kindness, and I really respect it. Want to leave a note? It's optional.</p>
+      <form id="noForm" novalidate>
+        <label class="f" for="noNote">Your note</label>
+        <textarea id="noNote" name="note" placeholder="Totally optional."></textarea>
+        <button class="no send" type="submit" id="noSend">Send my answer</button>
+        <p class="status" id="noStatus" role="status" hidden></p>
+      </form>
+      <p class="kind"><button class="linkish" id="backLink" type="button">Go back to the question</button></p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* ========= EASY-EDIT SETTINGS =========
+   1. Create a free form at https://formspree.io
+   2. Paste its endpoint below (looks like https://formspree.io/f/abcdwxyz)
+   Until you do, nothing is sent, and the page says so honestly. */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const MAX_DODGES = 7; // after this many, the NO button holds still and can be tapped
+const NO_MESSAGES = [
+  "Are you sure? 🥺",
+  "Think again HAHAHA!",
+  "That button is shy 😭",
+  "Whoops, it slipped! 🫣",
+  "Psst, YES is right there 💗",
+  "Nice try! 😝",
+  "Okay okay, last chance... 🥹"
+];
+const FINAL_MESSAGE = "Fine, it's yours to press. No pressure. 🌷";
+
+const $ = (id) => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- background hearts ---------- */
+(function(){
+  const bg = $("bg"), pool = ["💗","💖","💕","🩷","✨","🌸"];
+  const count = innerWidth < 600 ? 14 : 24;
+  for (let i = 0; i < count; i++){
+    const h = document.createElement("span");
+    h.className = "bg-heart";
+    h.textContent = pool[i % pool.length];
+    h.style.left = Math.random()*100 + "%";
+    h.style.fontSize = (14 + Math.random()*26) + "px";
+    h.style.animationDuration = (9 + Math.random()*10) + "s";
+    h.style.animationDelay = (-Math.random()*18) + "s";
+    bg.appendChild(h);
+  }
+})();
+
+/* ---------- screens ---------- */
+function show(id, focusId){
+  ["ask","yesScreen","noScreen"].forEach(s => $(s).hidden = (s !== id));
+  if (focusId) $(focusId).focus({preventScroll:true});
+  scrollTo({top:0});
+}
+
+/* ---------- celebration ---------- */
+function celebrate(){
+  if (reduceMotion) return;
+  const pool = ["💗","💖","💕","🩷","💘","✨","🌸"];
+  for (let i = 0; i < 48; i++){
+    const h = document.createElement("span");
+    h.className = "burst";
+    h.textContent = pool[i % pool.length];
+    h.style.left = "50%"; h.style.top = "55%";
+    const a = Math.random()*Math.PI*2, d = 120 + Math.random()*Math.min(innerWidth,500)*0.6;
+    h.style.setProperty("--x", Math.cos(a)*d + "px");
+    h.style.setProperty("--y", (Math.sin(a)*d - 160) + "px");
+    h.style.setProperty("--r", (Math.random()*80-40) + "deg");
+    h.style.animationDelay = Math.random()*0.35 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3200);
+  }
+}
+
+/* ---------- YES ---------- */
+$("yes").addEventListener("click", () => {
+  show("yesScreen","yesTitle");
+  celebrate();
+  setTimeout(celebrate, 900);
+});
+
+/* ---------- NO button: playful dodge, never permanent ---------- */
+const noBtn = $("no"), msg = $("msg");
+let dodges = 0, placeholder = null;
+
+function say(text){
+  msg.textContent = text;
+  msg.classList.remove("bump"); void msg.offsetWidth; msg.classList.add("bump");
+}
+function dodge(e){
+  if (dodges >= MAX_DODGES) return;
+  if (e && e.cancelable) e.preventDefault();
+  if (!noBtn.classList.contains("fly")){
+    // keep layout steady by leaving a same-sized gap behind
+    const r = noBtn.getBoundingClientRect();
+    placeholder = document.createElement("span");
+    placeholder.style.cssText = `display:inline-block;width:${r.width}px;height:${r.height}px`;
+    noBtn.before(placeholder);
+    noBtn.classList.add("fly");
+  }
+  const pad = 12, w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+  const maxX = innerWidth - w - pad, maxY = innerHeight - h - pad;
+  noBtn.style.left = (pad + Math.random()*Math.max(0,maxX-pad)) + "px";
+  noBtn.style.top  = (pad + Math.random()*Math.max(0,maxY-pad)) + "px";
+  dodges++;
+  say(dodges >= MAX_DODGES ? FINAL_MESSAGE : NO_MESSAGES[(dodges-1) % NO_MESSAGES.length]);
+}
+// Mouse hover on desktop; finger touch on mobile. Keyboard activation is never blocked.
+noBtn.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
+noBtn.addEventListener("pointerdown",  e => { if (e.pointerType !== "mouse") dodge(e); });
+noBtn.addEventListener("click", openNo);
+
+/* Always-available, honest way to decline */
+$("declineLink").addEventListener("click", openNo);
+function openNo(){ show("noScreen","noTitle"); }
+$("backLink").addEventListener("click", () => show("ask"));
+
+/* ---------- Formspree ---------- */
+const configured = () => !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
+
+async function submitAnswer(payload, statusEl, btn){
+  statusEl.hidden = false;
+  if (!configured()){
+    statusEl.className = "status err";
+    statusEl.textContent = "Not sent: Formspree isn't connected yet. Add your form link in index.html (FORMSPREE_ENDPOINT).";
+    return;
+  }
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Sending...";
+  statusEl.className = "status"; statusEl.textContent = "Sending...";
+  try{
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method:"POST",
+      headers:{ "Accept":"application/json", "Content-Type":"application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    statusEl.className = "status ok";
+    statusEl.textContent = "Sent! Your answer is on its way. 💌";
+    btn.textContent = "Sent ✓";           // stays disabled so it isn't sent twice
+  }catch(err){
+    statusEl.className = "status err";
+    statusEl.textContent = "Couldn't send that. Check your connection and try again.";
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+
+$("yesForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target), choice = f.get("date_choice");
+  if (!choice){
+    const s = $("yesStatus"); s.hidden = false; s.className = "status err";
+    s.textContent = "Pick a date idea first, then send."; return;
+  }
+  submitAnswer({
+    answer:"YES 💗", date_choice:choice,
+    preferred_time:f.get("preferred_time") || "not chosen",
+    note:f.get("note") || ""
+  }, $("yesStatus"), $("yesSend"));
+});
+
+$("noForm").addEventListener("submit", e => {
+  e.preventDefault();
+  submitAnswer({ answer:"NO", note:new FormData(e.target).get("note") || "" },
+               $("noStatus"), $("noSend"));
+});
+</script>
+</body>
+</html>
