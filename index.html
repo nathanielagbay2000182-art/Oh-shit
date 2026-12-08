@@ -295,7 +295,7 @@ function openNo(){ show("noScreen","noTitle"); }
 $("backLink").addEventListener("click", () => show("ask"));
 
 /* ---------- Formspree ---------- */
-const configured = () => !FORMSPREE_ENDPOINT.includes("https://formspree.io/f/mkjbglnn");
+const configured = () => !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
 
 async function submitAnswer(payload, statusEl, btn){
   statusEl.hidden = false;
